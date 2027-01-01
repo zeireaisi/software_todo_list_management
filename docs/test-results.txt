@@ -1,0 +1,13 @@
+Final verification
+==================
+Compiler: javac 21.0.12.1
+Source compile: PASS
+Acceptance test compile: PASS
+Acceptance test execution: PASS: 34 assertions
+
+The acceptance suite uses a fixed Clock (2027-01-01T12:00:00Z) and checks all 12 user-story areas plus cross-user ownership restrictions. The overdue ordering test seeds repository state to represent tasks that became overdue after their valid creation date.
+
+Commands:
+  javac -encoding UTF-8 -d out $(find src -name '*.java')
+  javac -encoding UTF-8 -cp out -d test-out $(find test -name '*.java')
+  java -ea -cp out:test-out todo.AcceptanceTests
