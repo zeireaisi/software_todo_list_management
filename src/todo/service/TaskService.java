@@ -22,6 +22,7 @@ public class TaskService {
     public List<Task> tasksOf(long listId) { guard.list(listId); return tasks.findByList(listId); }
     public Task get(long id) { return guard.task(id); }
     /** null = بدون تغییر؛ due خالی = حذف مهلت. همه پیش از ذخیره اعتبارسنجی می‌شوند. */
+    
     public void edit(long id, String title, String priority, String due) {
         Task old = guard.task(id);
         if (old.status() == Status.DONE) throw new AppException("کار انجام‌شده قابل ویرایش نیست");
@@ -29,12 +30,21 @@ public class TaskService {
             title == null ? old.title() : title(title),
             priority == null ? old.priority() : priority(priority),
             due == null ? old.dueDate() : due(due), old.status()));
-    }
+        
     public void changeStatus(long id, Status status) {
+        if (status == null) {
+            throw new AppException("وضعیت کار نامعتبر است");
+        }
+    
         Task t = guard.task(id);
-        if (t.status() == status) throw new AppException("کار از قبل همین وضعیت را دارد");
+    
+        if (t.status() == status) {
+            throw new AppException("کار از قبل همین وضعیت را دارد");
+        }
+    
         tasks.save(t.withStatus(status));
     }
+    
     public void delete(long id) { guard.task(id); tasks.delete(id); }
     public List<Overdue> overdue() {
         LocalDate today = LocalDate.now(clock);
