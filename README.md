@@ -14,7 +14,7 @@
 - JDK 17 یا بالاتر
 - ترمینال با پشتیبانی UTF-8
 
-اجرای پروژه :
+اجرای پروژه با :
 
 ```bash
 javac -encoding UTF-8 -d out $(find src -name '*.java')
@@ -95,4 +95,4 @@ java -ea -cp out:test-out todo.AcceptanceTests
 - `docs/diagrams.md`: کد منبع نمودارهای Mermaid
 - `docs/`: مستندات تکمیلی
 
-# software_todo_list_management
+
