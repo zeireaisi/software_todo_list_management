@@ -95,3 +95,4 @@ java -ea -cp out:test-out todo.AcceptanceTests
 - `docs/diagrams.md`: کد منبع نمودارهای Mermaid
 - `docs/`: مستندات تکمیلی
 
+# software_todo_list_management
