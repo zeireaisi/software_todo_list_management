@@ -93,6 +93,7 @@ public final class AcceptanceTests {
         check(f.lists.overview().get(0).remaining() == 1, "remaining count updated");
         expectApp(() -> f.tasks.edit(f.task, "x", null, null));
         f.tasks.changeStatus(f.task, Status.TODO);
+        expectApp(() -> f.tasks.changeStatus(f.task, null));
     }
     private static void story11DeleteTask(Fixture f) {
         long extra = f.tasks.add(f.list, "حذف", "1", "");
